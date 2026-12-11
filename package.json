@@ -71,6 +71,8 @@
     "build:shallow": "rollup -c --config-shallow",
     "build:vanilla:shallow": "rollup -c --config-vanilla_shallow",
     "build:react:shallow": "rollup -c --config-react_shallow",
+    "build:vue": "rollup -c --config-vue",
+    "build:vue:shallow": "rollup -c --config-vue_shallow",
     "build:traditional": "rollup -c --config-traditional",
     "postbuild": "pnpm run patch-d-ts && pnpm run copy && pnpm run patch-old-ts && pnpm run patch-esm-ts",
     "fix": "pnpm run fix:lint && pnpm run fix:format",
@@ -99,6 +101,7 @@
   },
   "keywords": [
     "react",
+    "vue",
     "state",
     "manager",
     "management",
@@ -154,13 +157,15 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1",
     "use-sync-external-store": "^1.7.0",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "vue": "^3.5.47"
   },
   "peerDependencies": {
     "@types/react": ">=18.0.0",
     "immer": ">=9.0.6",
     "react": ">=18.0.0",
-    "use-sync-external-store": ">=1.2.0"
+    "use-sync-external-store": ">=1.2.0",
+    "vue": ">=3.3.0"
   },
   "peerDependenciesMeta": {
     "@types/react": {
@@ -173,6 +178,9 @@
       "optional": true
     },
     "use-sync-external-store": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     }
   },
