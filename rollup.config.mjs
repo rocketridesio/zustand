@@ -11,8 +11,10 @@ const { root } = path.parse(process.cwd())
 export const entries = [
   { find: /.*\/vanilla\/shallow\.ts$/, replacement: 'zustand/vanilla/shallow' },
   { find: /.*\/react\/shallow\.ts$/, replacement: 'zustand/react/shallow' },
+  { find: /.*\/vue\/shallow\.ts$/, replacement: 'zustand/vue/shallow' },
   { find: /.*\/vanilla\.ts$/, replacement: 'zustand/vanilla' },
   { find: /.*\/react\.ts$/, replacement: 'zustand/react' },
+  { find: /.*\/vue\.ts$/, replacement: 'zustand/vue' },
 ]
 
 function external(id) {

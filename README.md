@@ -249,6 +249,58 @@ const useBoundStore = (selector) => useStore(vanillaStore, selector)
 
 :warning: Note that middlewares that modify `set` or `get` are not applied to `getState` and `setState`.
 
+## Vue
+
+Zustand ships native Vue 3 bindings under `zustand/vue` (requires `vue` >= 3.3). They mirror the React API, but instead of a value the composable returns a readonly `Ref`, so you read it with `.value` in `<script setup>` (templates unwrap it automatically).
+
+```ts
+// store.ts
+import { create } from 'zustand/vue'
+
+export const useBearStore = create<{
+  bears: number
+  increase: () => void
+}>()((set) => ({
+  bears: 0,
+  increase: () => set((state) => ({ bears: state.bears + 1 })),
+}))
+```
+
+```vue
+<script setup lang="ts">
+import { useBearStore } from './store'
+
+const bears = useBearStore((state) => state.bears)
+const increase = useBearStore((state) => state.increase)
+</script>
+
+<template>
+  <h1>{{ bears }} bears around here...</h1>
+  <button @click="increase()">one up</button>
+</template>
+```
+
+The ref only triggers updates when the selected slice changes (`Object.is`). To select several values as a new object or array, wrap the selector with `useShallow` from `zustand/vue/shallow`:
+
+```ts
+import { useShallow } from 'zustand/vue/shallow'
+
+const nuts = useBearStore(
+  useShallow((state) => ({ nuts: state.nuts, honey: state.honey })),
+)
+```
+
+Existing vanilla stores can be bound with `useStore`:
+
+```ts
+import { useStore } from 'zustand/vue'
+import { vanillaStore } from './vanillaStore'
+
+const count = useStore(vanillaStore, (state) => state.count)
+```
+
+The subscription is released automatically when the component (or any surrounding `effectScope`) is disposed. Calling the composable outside of an effect scope logs a warning in development, because the subscription would never be released. All middlewares (`persist`, `devtools`, `immer`, ...) work unchanged.
+
 ## Transient updates (for often occurring state-changes)
 
 The subscribe function allows components to bind to a state-portion without forcing re-render on changes. Best combine it with useEffect for automatic unsubscribe on unmount. This can make a [drastic](https://codesandbox.io/s/peaceful-johnson-txtws) performance impact when you are allowed to mutate the view directly.
